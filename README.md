@@ -28,7 +28,7 @@ webtechnologie/
 
 ## Oefeningen callbacks
 
-### oefening 1: bereken de som en het product
+### oefening 1: bereken de som
 
 #### leerdoelen
 
@@ -49,29 +49,7 @@ Schrijf een JavaScript-functie genaamd `calculate` die twee getallen en een call
 #### voorbeeldinteractie
 ![voorbeeldinteractie](./voorbeeldinteractie-calculate.avif)
 
-### oefening 2: string manipulatie
-
-#### leerdoelen
-
-* toepassen van het concept van callbacks bij het manipuleren van strings
-* begrijpen hoe functies als argumenten kunnen worden doorgegeven.
-
-#### functionele analyse
-
-Schrijf een JavaScript-functie genaamd `modifyString` die een string en een callback-functie accepteert. De callback-functie moet de lengte van de string afdrukken.
-
-#### technische analyse
-
-1. Schrijf een functie genaamd `modifyString` die een string en een callback-functie accepteert.
-2. In de functie `modifyString`, bereken de lengte van de string.
-3. Roep de callback-functie aan met de lengte van de string als argument.
-4. Lees het resultaat uit in de console.
-
-#### voorbeeldinteractie
-
-![voorbeeldinteractie](./voorbeeldinteractie-modifystring.avif)
-
-### oefening 3: minstens twee
+### oefening 2: minstens twee
 
 #### leerdoelen
 
@@ -90,7 +68,7 @@ console.log(atLeastTwo([2,3,4,6,8], isOdd)); // false
 console.log(atLeastTwo([2,3,4,5,6,8], isOdd)); // true
 ```
 
-### oefening 4: rekenmachine
+### oefening 3: rekenmachine
 
 #### leerdoelen
 
@@ -131,7 +109,7 @@ Schrijf een factory-functie genaamd `createCalculator` die een wiskundige bewerk
 
 ## Oefeningen array methodes
 
-### oefening 5: alle elementen printen
+### oefening 4: alle elementen printen
 
 #### leerdoelen
 
@@ -150,7 +128,7 @@ Schrijf een JavaScript-functie genaamd `printAll` die een array accepteert en el
 4. Schrijf een functie genaamd `printWithIndex` die ook de index van elk element print, bijvoorbeeld `0: varen`. De callback van `forEach` krijgt de index als tweede parameter.
 5. Roep beide functies aan en lees het resultaat uit in de console.
 
-### oefening 6: sorteren van getallen
+### oefening 5: sorteren van getallen
 
 #### leerdoelen
 
@@ -171,24 +149,26 @@ Sorteer een array van getallen van klein naar groot. Toon eerst aan dat het zond
 5. Print de gesorteerde array én de originele array in de console, zodat je ziet dat het origineel niet aangepast is.
 6. Sorteer de getallen daarna ook aflopend, door de vergelijkingsfunctie aan te passen.
 
-### oefening 7: sorteren van strings
+### oefening 6: sorteren van strings
 
 #### leerdoelen
 
-* kennismaken met het sorteren van arrays in JavaScript.
-* begrijpen hoe de sort-functie werkt met strings.
+* begrijpen waarom `sort()` zonder callback strings niet alfabetisch sorteert.
+* `localeCompare` gebruiken om strings volgens de taalregels te sorteren.
 
 #### functionele analyse
 
-Schrijf een JavaScript-functie genaamd `sortStrings` die een array van strings accepteert. De functie moet de array alfabetisch sorteren.
+Sorteer een array van strings alfabetisch. Zorg dat hoofdletters en accenten op de juiste plaats terechtkomen.
 
 #### technische analyse
 
-1. Schrijf een functie genaamd `sortStrings` die één parameter (array van strings) accepteert.
-2. Gebruik de ingebouwde sort-functie van JavaScript om de array te sorteren.
-3. Lees het resultaat uit in de console.
+1. Maak een array van strings waarin zowel hoofdletters, kleine letters als een accent voorkomen, bijvoorbeeld `['leuk', 'aardig', 'Zalig', 'Élan', 'Blij']`.
+2. Sorteer die array zonder callback en print het resultaat. Verklaar in een commentaar waarom `Zalig` vóór `aardig` komt en `Élan` helemaal achteraan belandt.
+3. Schrijf een functie genaamd `sortStrings` die een array van strings accepteert en een nieuwe, alfabetisch gesorteerde array teruggeeft.
+4. Gebruik `localeCompare` in de callback, zodat de volgorde wel klopt.
+5. Lees beide resultaten uit in de console, zodat het verschil duidelijk is.
 
-### oefening 8: sorteren van objecten
+### oefening 7: sorteren van objecten
 
 #### leerdoelen
 
@@ -211,7 +191,7 @@ Schrijf een JavaScript-functie genaamd `sortByAttribute` die een array van objec
 
 ![voorbeeldinteractie](./voorbeeldinteractie-sorteren-van-objecten.avif)
 
-### oefening 9: filteren en verdubbelen
+### oefening 8: filteren en verdubbelen
 
 #### leerdoelen
 
@@ -232,7 +212,7 @@ Schrijf een JavaScript-functie genaamd `filterAndDouble` die een array van getal
 #### voorbeeldinteractie
 ![voorbeeldinteractie](./voorbeeldinteractie-filteren-en-verdubbelen.avif)
 
-### oefening 10: find
+### oefening 9: find
 
 #### leerdoelen
 
@@ -252,7 +232,7 @@ Schrijf een JavaScript-functie genaamd `findFirstExpensive` die een array van pr
 5. Roep `findFirstExpensive` ook op met een limiet waar geen enkel product aan voldoet. Vang het resultaat `undefined` op met een `if`-statement en print een duidelijke boodschap.
 6. Lees de resultaten uit in de console.
 
-### oefening 11: reduce
+### oefening 10: reduce
 
 #### leerdoelen
 
