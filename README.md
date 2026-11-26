@@ -71,7 +71,26 @@ Schrijf een JavaScript-functie genaamd `modifyString` die een string en een call
 
 ![voorbeeldinteractie](./voorbeeldinteractie-modifystring.avif)
 
-### oefening 3: rekenmachine
+### oefening 3: minstens twee
+
+#### leerdoelen
+
+* Gebruik van callbacks en array methodes combineren.
+
+* Schrijf een arrow functie `isOdd` die via de returnwaarde aangeeft of een getal oneven is.
+* Schrijf een arrow functie `isEven` die via de returnwaarde aangeeft of een getal even is.
+* Verzin twee andere functies die op deze manier zeggen of een getal een bepaalde eigenschap heeft.
+* Schrijf een functie genaamd `atLeastTwo` die twee argumenten aanvaardt. Het eerste argument is een array van getallen en de tweede argument is een callbackfunctie.
+* De functie `atLeastTwo` geeft true terug als en slechts als minstens twee elementen voldoen aan de meegegeven functie.
+
+Bijvoorbeeld:
+
+```
+console.log(atLeastTwo([2,3,4,6,8], isOdd)); // false
+console.log(atLeastTwo([2,3,4,5,6,8], isOdd)); // true
+```
+
+### oefening 4: rekenmachine
 
 #### leerdoelen
 
@@ -110,28 +129,49 @@ Schrijf een factory-functie genaamd `createCalculator` die een wiskundige bewerk
 
 ![voorbeeldinteractie](./voorbeeldinteractie-rekenmachine.avif)
 
-### oefening 4: minstens twee
+## Oefeningen array methodes
+
+### oefening 5: alle elementen printen
 
 #### leerdoelen
 
-* Gebruik van callbacks en array methodes combineren.
+* kennismaken met de `forEach` functie van een array.
+* begrijpen dat `forEach` een callback-functie oproept voor elk element.
 
-* Schrijf een arrow functie `isOdd` die via de returnwaarde aangeeft of een getal oneven is.
-* Schrijf een arrow functie `isEven` die via de returnwaarde aangeeft of een getal even is.
-* Verzin twee andere functies die op deze manier zeggen of een getal een bepaalde eigenschap heeft.
-* Schrijf een functie genaamd `atLeastTwo` die twee argumenten aanvaardt. Het eerste argument is een array van getallen en de tweede argument is een callbackfunctie.
-* De functie `atLeastTwo` geeft true terug als en slechts als minstens twee elementen voldoen aan de meegegeven functie.
+#### functionele analyse
 
-Bijvoorbeeld:
+Schrijf een JavaScript-functie genaamd `printAll` die een array accepteert en elk element apart in de console print. Schrijf daarna een functie genaamd `printWithIndex` die van elk element ook de index meeprint.
 
-```
-console.log(atLeastTwo([2,3,4,6,8], isOdd)); // false
-console.log(atLeastTwo([2,3,4,5,6,8], isOdd)); // true
-```
+#### technische analyse
 
-## Oefeningen array methodes
+1. Maak een array met minstens vier elementen.
+2. Schrijf een functie genaamd `printAll` die één parameter (een array) accepteert.
+3. Gebruik `forEach` met een callback-functie die elk element in de console print. Gebruik dus geen `for`-lus.
+4. Schrijf een functie genaamd `printWithIndex` die ook de index van elk element print, bijvoorbeeld `0: varen`. De callback van `forEach` krijgt de index als tweede parameter.
+5. Roep beide functies aan en lees het resultaat uit in de console.
 
-### oefening 5: sorteren van strings
+### oefening 6: sorteren van getallen
+
+#### leerdoelen
+
+* begrijpen waarom `sort()` zonder callback getallen fout sorteert.
+* een eigen vergelijkingsfunctie meegeven aan `sort`.
+* het verschil kennen tussen `sort` en `toSorted`.
+
+#### functionele analyse
+
+Sorteer een array van getallen van klein naar groot. Toon eerst aan dat het zonder callback fout gaat.
+
+#### technische analyse
+
+1. Maak een array met de getallen `3`, `2`, `12`, `22` en `4`.
+2. Sorteer die array zonder callback en print het resultaat. Verklaar in een commentaar waarom de volgorde niet is wat je verwacht.
+3. Schrijf een functie genaamd `sortNumbers` die een array van getallen accepteert en een nieuwe, oplopend gesorteerde array teruggeeft.
+4. Gebruik `toSorted` met een vergelijkingsfunctie als callback, zodat de originele array ongewijzigd blijft.
+5. Print de gesorteerde array én de originele array in de console, zodat je ziet dat het origineel niet aangepast is.
+6. Sorteer de getallen daarna ook aflopend, door de vergelijkingsfunctie aan te passen.
+
+### oefening 7: sorteren van strings
 
 #### leerdoelen
 
@@ -148,7 +188,7 @@ Schrijf een JavaScript-functie genaamd `sortStrings` die een array van strings a
 2. Gebruik de ingebouwde sort-functie van JavaScript om de array te sorteren.
 3. Lees het resultaat uit in de console.
 
-### oefening 6: sorteren van objecten
+### oefening 8: sorteren van objecten
 
 #### leerdoelen
 
@@ -171,7 +211,7 @@ Schrijf een JavaScript-functie genaamd `sortByAttribute` die een array van objec
 
 ![voorbeeldinteractie](./voorbeeldinteractie-sorteren-van-objecten.avif)
 
-### oefening 7: filteren en verdubbelen
+### oefening 9: filteren en verdubbelen
 
 #### leerdoelen
 
@@ -192,7 +232,27 @@ Schrijf een JavaScript-functie genaamd `filterAndDouble` die een array van getal
 #### voorbeeldinteractie
 ![voorbeeldinteractie](./voorbeeldinteractie-filteren-en-verdubbelen.avif)
 
-### oefening 8: reduce
+### oefening 10: find
+
+#### leerdoelen
+
+* Gebruik van de `find` functie om één element in een array te zoeken.
+* weten dat `find` `undefined` teruggeeft als er geen element voldoet.
+
+#### functionele analyse
+
+Schrijf een JavaScript-functie genaamd `findFirstExpensive` die een array van productobjecten en een prijslimiet accepteert. De functie geeft het eerste product terug dat duurder is dan die limiet.
+
+#### technische analyse
+
+1. Maak een array met minstens vier objecten die elk een `naam` en een `prijs` hebben.
+2. Schrijf een functie genaamd `findFirstExpensive` die twee parameters accepteert: de array van objecten en een prijslimiet.
+3. Gebruik de `find` functie met een callback die true teruggeeft voor producten die duurder zijn dan de limiet.
+4. Schrijf ook een functie genaamd `findByName` die het product met een bepaalde naam teruggeeft.
+5. Roep `findFirstExpensive` ook op met een limiet waar geen enkel product aan voldoet. Vang het resultaat `undefined` op met een `if`-statement en print een duidelijke boodschap.
+6. Lees de resultaten uit in de console.
+
+### oefening 11: reduce
 
 #### leerdoelen
 
