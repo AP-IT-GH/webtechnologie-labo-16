@@ -47,25 +47,31 @@ Schrijf een JavaScript-functie genaamd `calculate` die twee getallen en een call
 4. Lees in deze callback-functie het resultaat uit in de console.
 
 #### voorbeeldinteractie
-![voorbeeldinteractie](./voorbeeldinteractie-calculate.avif)
+![voorbeeldinteractie](./voorbeeldinteractie-calculate.png)
 
 ### oefening 2: minstens twee
 
 #### leerdoelen
 
-* Gebruik van callbacks en array methodes combineren.
+* een eigen functie schrijven die een callback-functie als parameter aanvaardt
+* begrijpen dat een callback een boolean kan teruggeven om een eigenschap te testen
 
-* Schrijf een arrow functie `isOdd` die via de returnwaarde aangeeft of een getal oneven is.
-* Schrijf een arrow functie `isEven` die via de returnwaarde aangeeft of een getal even is.
-* Verzin twee andere functies die op deze manier zeggen of een getal een bepaalde eigenschap heeft.
-* Schrijf een functie genaamd `atLeastTwo` die twee argumenten aanvaardt. Het eerste argument is een array van getallen en de tweede argument is een callbackfunctie.
-* De functie `atLeastTwo` geeft true terug als en slechts als minstens twee elementen voldoen aan de meegegeven functie.
+#### functionele analyse
 
-Bijvoorbeeld:
+Schrijf een JavaScript-functie genaamd `atLeastTwo` die een array van getallen en een callback-functie accepteert. De functie geeft `true` terug als en slechts als minstens twee elementen voldoen aan de meegegeven functie.
 
-```
-console.log(atLeastTwo([2,3,4,6,8], isOdd)); // false
-console.log(atLeastTwo([2,3,4,5,6,8], isOdd)); // true
+#### technische analyse
+
+1. Schrijf een arrow functie `isOdd` die via de returnwaarde aangeeft of een getal oneven is.
+2. Schrijf een arrow functie `isEven` die via de returnwaarde aangeeft of een getal even is.
+3. Verzin twee andere functies die op deze manier zeggen of een getal een bepaalde eigenschap heeft.
+4. Schrijf een functie genaamd `atLeastTwo` die twee parameters accepteert: een array van getallen en een callback-functie.
+5. Loop door de array en tel hoeveel elementen de callback `true` teruggeeft. Geef `true` terug zodra je er twee gevonden hebt, anders `false`.
+6. Roep `atLeastTwo` op met elk van je vier functies en lees de resultaten uit in de console.
+
+```js
+console.log(atLeastTwo([2, 3, 4, 6, 8], isOdd)); // false
+console.log(atLeastTwo([2, 3, 4, 5, 6, 8], isOdd)); // true
 ```
 
 ### oefening 3: rekenmachine
@@ -82,19 +88,21 @@ Schrijf een factory-functie genaamd `createCalculator` die een wiskundige bewerk
 #### technische analyse
 
 1. **Maak een functie genaamd `createCalculator`**
-   Deze functie accepteert één parameter: een string genaamd `bewerking`.
+   Deze functie accepteert één parameter: een string genaamd `operation`.
 
 2. **Gebruik een `if`-statement binnen `createCalculator`**
-   Controleer of de waarde van `bewerking` gelijk is aan `'add'` of `'multiply'`.
+   Controleer of de waarde van `operation` gelijk is aan `'add'` of `'multiply'`.
 
 3. **Retourneer een functie op basis van de bewerking**
    De geretourneerde functie moet:
     - Twee getallen **optellen** of **vermenigvuldigen**, afhankelijk van de opgegeven bewerking.
     - Daarna een **callback-functie** aanroepen met het resultaat.
 
+   Krijgt `createCalculator` een andere waarde binnen, geef dan `null` terug.
+
 4. **De geretourneerde functie accepteert drie parameters:**
-    - `getal1`: het eerste getal
-    - `getal2`: het tweede getal
+    - `num1`: het eerste getal
+    - `num2`: het tweede getal
     - `callback`: een functie die wordt aangeroepen met het resultaat
 
 5. **Maak een aparte functie genaamd `printToConsole`**
@@ -105,7 +113,7 @@ Schrijf een factory-functie genaamd `createCalculator` die een wiskundige bewerk
 
 #### voorbeeldinteractie
 
-![voorbeeldinteractie](./voorbeeldinteractie-rekenmachine.avif)
+![voorbeeldinteractie](./voorbeeldinteractie-rekenmachine.png)
 
 ## Oefeningen array methodes
 
@@ -126,8 +134,8 @@ Schrijf een JavaScript-functie genaamd `printAll` die een array accepteert en el
 2. Schrijf een functie genaamd `printAll` die één parameter (een array) accepteert.
 3. Gebruik `forEach` met een callback-functie die elk element in de console print. Gebruik dus geen `for`-lus.
 4. Roep de functie aan en lees het resultaat uit in de console.
-4. Schrijf een functie genaamd `printWithIndex` die ook de index van elk element print, bijvoorbeeld `0: varen`. De callback van `forEach` krijgt de index als tweede parameter.
-5. Roep de functie aan en lees het resultaat uit in de console.
+5. Schrijf een functie genaamd `printWithIndex` die ook de index van elk element print, bijvoorbeeld `0: varen`. De callback van `forEach` krijgt de index als tweede parameter.
+6. Roep de functie aan en lees het resultaat uit in de console.
 
 ### oefening 5: filteren en verdubbelen
 
@@ -148,7 +156,7 @@ Schrijf een JavaScript-functie genaamd `filterAndDouble` die een array van getal
 4. Lees het resultaat uit in de console.
 
 #### voorbeeldinteractie
-![voorbeeldinteractie](./voorbeeldinteractie-filteren-en-verdubbelen.avif)
+![voorbeeldinteractie](./voorbeeldinteractie-filteren-en-verdubbelen.png)
 
 ### oefening 6: find
 
@@ -163,7 +171,7 @@ Schrijf een JavaScript-functie genaamd `findFirstExpensive` die een array van pr
 
 #### technische analyse
 
-1. Maak een array met minstens vier objecten die elk een `naam` en een `prijs` hebben.
+1. Maak een array met minstens vier objecten die elk een `name` en een `price` hebben.
 2. Schrijf een functie genaamd `findFirstExpensive` die twee parameters accepteert: de array van objecten en een prijslimiet.
 3. Gebruik de `find` functie met een callback die true teruggeeft voor producten die duurder zijn dan de limiet.
 4. Schrijf ook een functie genaamd `findByName` die het product met een bepaalde naam teruggeeft.
@@ -183,15 +191,17 @@ Schrijf een JavaScript-functie genaamd `sortByAttribute` die een array van objec
 
 #### technische analyse
 
-1. Schrijf een functie genaamd `sortByAttribute` die twee parameters accepteert: de array van objecten en de attribuutnaam om op te sorteren.
-2. Gebruik de sort-functie met een aangepaste vergelijkingsfunctie om de array van objecten te sorteren op het opgegeven attribuut.
-3. Lees het resultaat uit in de console.
+1. Maak een array met minstens drie objecten die elk een `name` (string) en een `age` (getal) hebben.
+2. Schrijf een functie genaamd `sortByAttribute` die twee parameters accepteert: de array van objecten en de attribuutnaam om op te sorteren.
+3. Gebruik de sort-functie met een aangepaste vergelijkingsfunctie om de array van objecten te sorteren op het opgegeven attribuut.
+4. `sort()` past de originele array aan. Geef daarom een kopie mee (met de spread-operator), zodat je achteraf het origineel en het resultaat naast elkaar kunt printen.
+5. Roep de functie één keer op met `'age'` en één keer met `'name'` en lees beide resultaten uit in de console.
 
 > Tip: voor deze oefening kun je er van uitgaan dat de strings die je gaat sorteren allemaal met een hoofdletter beginnen en géén accenten bevatten, zodat je dezelfde callback functie kunt gebruiken voor string en number vergelijkingen
 
 #### voorbeeldinteractie
 
-![voorbeeldinteractie](./voorbeeldinteractie-sorteren-van-objecten.avif)
+![voorbeeldinteractie](./voorbeeldinteractie-sorteren-van-objecten.png)
 
 ### oefening 8: alfabetisch sorteren van objecten
 
@@ -217,7 +227,7 @@ const artists = [
 ];
 ```
 
-1. Sorteer de array met een callback die de namen vergelijkt met `>` en print het resultaat. Verklaar in een commentaar waarom `angèle` en `Élodie` achteraan belanden.
+1. Sorteer de array met een callback die de namen vergelijkt met `<` en `>` en print het resultaat. Verklaar in een commentaar waarom `angèle` en `Élodie` achteraan belanden.
 2. Schrijf een functie genaamd `sortByName` die een array van artiesten accepteert en een nieuwe, alfabetisch gesorteerde array teruggeeft.
 3. Gebruik `localeCompare` op het `name`-attribuut in de callback, zodat de volgorde wel klopt.
 4. Print de gesorteerde array én de originele array in de console, zodat je ziet dat het origineel niet aangepast is.
@@ -238,4 +248,6 @@ Schrijf een JavaScript-functie genaamd `calculateTotalPrice` die een array van g
 2. Gebruik de reduce functie om alle getallen in de array met elkaar op te tellen
 3. Lees het resultaat uit in de console.
 
-![voorbeeldinteractie](./voorbeeldinteractie-reduce.avif)
+#### voorbeeldinteractie
+
+![voorbeeldinteractie](./voorbeeldinteractie-reduce.png)
