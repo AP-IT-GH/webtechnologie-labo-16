@@ -125,8 +125,9 @@ Schrijf een JavaScript-functie genaamd `printAll` die een array accepteert en el
 1. Maak een array met minstens vier elementen.
 2. Schrijf een functie genaamd `printAll` die één parameter (een array) accepteert.
 3. Gebruik `forEach` met een callback-functie die elk element in de console print. Gebruik dus geen `for`-lus.
+4. Roep de functie aan en lees het resultaat uit in de console.
 4. Schrijf een functie genaamd `printWithIndex` die ook de index van elk element print, bijvoorbeeld `0: varen`. De callback van `forEach` krijgt de index als tweede parameter.
-5. Roep beide functies aan en lees het resultaat uit in de console.
+5. Roep de functie aan en lees het resultaat uit in de console.
 
 ### oefening 5: sorteren van getallen
 
@@ -232,7 +233,36 @@ Schrijf een JavaScript-functie genaamd `findFirstExpensive` die een array van pr
 5. Roep `findFirstExpensive` ook op met een limiet waar geen enkel product aan voldoet. Vang het resultaat `undefined` op met een `if`-statement en print een duidelijke boodschap.
 6. Lees de resultaten uit in de console.
 
-### oefening 10: reduce
+### oefening 10: alfabetisch sorteren van objecten
+
+#### leerdoelen
+
+* objecten alfabetisch sorteren op een string-attribuut.
+* `localeCompare` combineren met `toSorted` zodat de originele array ongewijzigd blijft.
+
+#### functionele analyse
+
+Sorteer een array van artiesten alfabetisch op naam. In die namen komen hoofdletters en accenten voor, dus een gewone vergelijking met `>` volstaat niet.
+
+#### technische analyse
+
+Gebruik de volgende array:
+
+```js
+const artists = [
+  { name: 'Stromae', streams: 4200 },
+  { name: 'Élodie', streams: 1800 },
+  { name: 'angèle', streams: 3100 },
+  { name: 'Balthazar', streams: 900 },
+];
+```
+
+1. Sorteer de array met een callback die de namen vergelijkt met `>` en print het resultaat. Verklaar in een commentaar waarom `angèle` en `Élodie` achteraan belanden.
+2. Schrijf een functie genaamd `sortByName` die een array van artiesten accepteert en een nieuwe, alfabetisch gesorteerde array teruggeeft.
+3. Gebruik `localeCompare` op het `name`-attribuut in de callback, zodat de volgorde wel klopt.
+4. Print de gesorteerde array én de originele array in de console, zodat je ziet dat het origineel niet aangepast is.
+
+### oefening 11: reduce
 
 #### leerdoelen
 
