@@ -129,45 +129,46 @@ Schrijf een JavaScript-functie genaamd `printAll` die een array accepteert en el
 4. Schrijf een functie genaamd `printWithIndex` die ook de index van elk element print, bijvoorbeeld `0: varen`. De callback van `forEach` krijgt de index als tweede parameter.
 5. Roep de functie aan en lees het resultaat uit in de console.
 
-### oefening 5: sorteren van getallen
+### oefening 5: filteren en verdubbelen
 
 #### leerdoelen
 
-* begrijpen waarom `sort()` zonder callback getallen fout sorteert.
-* een eigen vergelijkingsfunctie meegeven aan `sort`.
-* het verschil kennen tussen `sort` en `toSorted`.
+* Gebruik van de filter- en map-functies op arrays.
+* Combinatie van verschillende array-functies in een enkele operatie.
 
 #### functionele analyse
 
-Sorteer een array van getallen van klein naar groot. Toon eerst aan dat het zonder callback fout gaat.
+Schrijf een JavaScript-functie genaamd `filterAndDouble` die een array van getallen accepteert. De functie moet alle even getallen filteren en de overgebleven getallen verdubbelen.
 
 #### technische analyse
 
-1. Maak een array met de getallen `3`, `2`, `12`, `22` en `4`.
-2. Sorteer die array zonder callback en print het resultaat. Verklaar in een commentaar waarom de volgorde niet is wat je verwacht.
-3. Schrijf een functie genaamd `sortNumbers` die een array van getallen accepteert en een nieuwe, oplopend gesorteerde array teruggeeft.
-4. Gebruik `toSorted` met een vergelijkingsfunctie als callback, zodat de originele array ongewijzigd blijft.
-5. Print de gesorteerde array én de originele array in de console, zodat je ziet dat het origineel niet aangepast is.
-6. Sorteer de getallen daarna ook aflopend, door de vergelijkingsfunctie aan te passen.
+1. Schrijf een functie genaamd `filterAndDouble` die een array van getallen accepteert.
+2. Gebruik de filter-functie om alleen even getallen te behouden.
+3. Gebruik de map-functie om de overgebleven getallen te verdubbelen.
+4. Lees het resultaat uit in de console.
 
-### oefening 6: sorteren van strings
+#### voorbeeldinteractie
+![voorbeeldinteractie](./voorbeeldinteractie-filteren-en-verdubbelen.avif)
+
+### oefening 6: find
 
 #### leerdoelen
 
-* begrijpen waarom `sort()` zonder callback strings niet alfabetisch sorteert.
-* `localeCompare` gebruiken om strings volgens de taalregels te sorteren.
+* Gebruik van de `find` functie om één element in een array te zoeken.
+* weten dat `find` `undefined` teruggeeft als er geen element voldoet.
 
 #### functionele analyse
 
-Sorteer een array van strings alfabetisch. Zorg dat hoofdletters en accenten op de juiste plaats terechtkomen.
+Schrijf een JavaScript-functie genaamd `findFirstExpensive` die een array van productobjecten en een prijslimiet accepteert. De functie geeft het eerste product terug dat duurder is dan die limiet.
 
 #### technische analyse
 
-1. Maak een array van strings waarin zowel hoofdletters, kleine letters als een accent voorkomen, bijvoorbeeld `['leuk', 'aardig', 'Zalig', 'Élan', 'Blij']`.
-2. Sorteer die array zonder callback en print het resultaat. Verklaar in een commentaar waarom `Zalig` vóór `aardig` komt en `Élan` helemaal achteraan belandt.
-3. Schrijf een functie genaamd `sortStrings` die een array van strings accepteert en een nieuwe, alfabetisch gesorteerde array teruggeeft.
-4. Gebruik `localeCompare` in de callback, zodat de volgorde wel klopt.
-5. Lees beide resultaten uit in de console, zodat het verschil duidelijk is.
+1. Maak een array met minstens vier objecten die elk een `naam` en een `prijs` hebben.
+2. Schrijf een functie genaamd `findFirstExpensive` die twee parameters accepteert: de array van objecten en een prijslimiet.
+3. Gebruik de `find` functie met een callback die true teruggeeft voor producten die duurder zijn dan de limiet.
+4. Schrijf ook een functie genaamd `findByName` die het product met een bepaalde naam teruggeeft.
+5. Roep `findFirstExpensive` ook op met een limiet waar geen enkel product aan voldoet. Vang het resultaat `undefined` op met een `if`-statement en print een duidelijke boodschap.
+6. Lees de resultaten uit in de console.
 
 ### oefening 7: sorteren van objecten
 
@@ -192,48 +193,7 @@ Schrijf een JavaScript-functie genaamd `sortByAttribute` die een array van objec
 
 ![voorbeeldinteractie](./voorbeeldinteractie-sorteren-van-objecten.avif)
 
-### oefening 8: filteren en verdubbelen
-
-#### leerdoelen
-
-* Gebruik van de filter- en map-functies op arrays.
-* Combinatie van verschillende array-functies in een enkele operatie.
-
-#### functionele analyse
-
-Schrijf een JavaScript-functie genaamd `filterAndDouble` die een array van getallen accepteert. De functie moet alle even getallen filteren en de overgebleven getallen verdubbelen.
-
-#### technische analyse
-
-1. Schrijf een functie genaamd `filterAndDouble` die een array van getallen accepteert.
-2. Gebruik de filter-functie om alleen even getallen te behouden.
-3. Gebruik de map-functie om de overgebleven getallen te verdubbelen.
-4. Lees het resultaat uit in de console.
-
-#### voorbeeldinteractie
-![voorbeeldinteractie](./voorbeeldinteractie-filteren-en-verdubbelen.avif)
-
-### oefening 9: find
-
-#### leerdoelen
-
-* Gebruik van de `find` functie om één element in een array te zoeken.
-* weten dat `find` `undefined` teruggeeft als er geen element voldoet.
-
-#### functionele analyse
-
-Schrijf een JavaScript-functie genaamd `findFirstExpensive` die een array van productobjecten en een prijslimiet accepteert. De functie geeft het eerste product terug dat duurder is dan die limiet.
-
-#### technische analyse
-
-1. Maak een array met minstens vier objecten die elk een `naam` en een `prijs` hebben.
-2. Schrijf een functie genaamd `findFirstExpensive` die twee parameters accepteert: de array van objecten en een prijslimiet.
-3. Gebruik de `find` functie met een callback die true teruggeeft voor producten die duurder zijn dan de limiet.
-4. Schrijf ook een functie genaamd `findByName` die het product met een bepaalde naam teruggeeft.
-5. Roep `findFirstExpensive` ook op met een limiet waar geen enkel product aan voldoet. Vang het resultaat `undefined` op met een `if`-statement en print een duidelijke boodschap.
-6. Lees de resultaten uit in de console.
-
-### oefening 10: alfabetisch sorteren van objecten
+### oefening 8: alfabetisch sorteren van objecten
 
 #### leerdoelen
 
@@ -262,7 +222,7 @@ const artists = [
 3. Gebruik `localeCompare` op het `name`-attribuut in de callback, zodat de volgorde wel klopt.
 4. Print de gesorteerde array én de originele array in de console, zodat je ziet dat het origineel niet aangepast is.
 
-### oefening 11: reduce
+### oefening 9: reduce
 
 #### leerdoelen
 
